@@ -1,0 +1,44 @@
+# ------------------------------------------------------------
+# .gitignore tells Git which files it must NEVER track.
+# Anything matching a pattern below stays on your computer only.
+# ------------------------------------------------------------
+
+# --- Secrets & environment files ---------------------------
+# .env files hold configuration such as API keys. Some values
+# are secret, so we never commit them. We will commit a
+# ".env.example" with placeholder values instead (allowed below).
+.env
+.env.*
+!.env.example
+
+# --- Private health data -------------------------------------
+# This repository may be public. Grandma's readings, photos of
+# her records and data exports must never be committed.
+private/
+*.csv
+*.heic
+*.HEIC
+*.jpg
+*.jpeg
+
+# --- Dependencies (re-downloaded by `npm install`) ------------
+node_modules/
+
+# --- Build output (re-created by `npm run build`) -------------
+dist/
+dev-dist/
+coverage/
+
+# --- Supabase local development files ------------------------
+supabase/.branches/
+supabase/.temp/
+
+# --- Logs -------------------------------------------------------
+*.log
+npm-debug.log*
+
+# --- Editor & operating-system clutter -------------------------
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/
