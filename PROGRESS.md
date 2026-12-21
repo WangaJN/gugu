@@ -1,17 +1,17 @@
 # Project Progress
 
-_Last updated: 2026-12-16_
+_Last updated: 2026-12-21_
 
 ## Current phase
 
-**Phase 2 — React foundations.** Milestone **M0 (repo hygiene)** in progress.
+**Phase 2 — React foundations.** M0 done. Milestone **M1 (React scaffold)** built — awaiting your run-through and commit.
 
 ## Milestones
 
 | # | Milestone | Status |
 |---|---|---|
-| M0 | Repo hygiene: one Git repo, `.gitignore`, README, this file | In progress (awaiting first commit) |
-| M1 | Vite + React + TypeScript scaffold, "Hello Gogo" component | Next |
+| M0 | Repo hygiene: one Git repo, `.gitignore`, README, this file | Done (commit 6cb86f0) |
+| M1 | Vite + React + TypeScript scaffold, "Hello Gogo" component | Built, not yet committed |
 | M2 | Grandma home screen (mock data) | |
 | M3 | Recording flow + on-screen keypad (mock storage) | |
 | M4 | History screen | |
@@ -63,7 +63,14 @@ None yet.
 
 ## Dependencies added
 
-None yet.
+From Vite's official `react-ts` template (create-vite 9.4.2):
+
+| Package | Kind | Purpose |
+|---|---|---|
+| react, react-dom | runtime | React itself, and drawing it in the browser |
+| vite, @vitejs/plugin-react | dev | Dev server + build tool |
+| typescript, @types/react, @types/react-dom, @types/node | dev | Type checking |
+| oxlint | dev | Linter (spots likely mistakes) |
 
 ## Important files
 
@@ -72,12 +79,20 @@ None yet.
 | `.gitignore` | Files Git must never track (secrets, health data, build output) |
 | `README.md` | Project overview and privacy rule |
 | `PROGRESS.md` | This file — the project's memory between sessions |
+| `package.json` | Scripts (`dev`, `build`, `lint`) and dependency list |
+| `index.html` | The single page; React draws into `<div id="root">` |
+| `src/main.tsx` | Entry point: mounts `<App />` |
+| `src/App.tsx` | Top-level component (state + event demo) |
+| `src/Greeting.tsx` | First component with props |
+| `src/index.css` | Design tokens (rem sizes, colours) and base styles |
 | `private/` (ignored) | Photo transcription and any real data — never committed |
 
 ## Concepts learned
 
 - Git repository basics; why nested repositories cause problems.
 - `.gitignore`: keeping secrets and health data out of version control.
+- Node.js, npm, `package.json`, `node_modules`, Vite dev vs build.
+- Components, JSX, props, `useState`, event handlers, re-rendering.
 
 ## Topics to practise
 
@@ -85,5 +100,5 @@ None yet.
 
 ## Next recommended task
 
-Make the first commit (M0), then **M1**: scaffold Vite + React + TypeScript
-and learn what Node.js, npm and Vite do.
+Run `npm run dev`, do the M1 exercise, commit M1. Then **M2**: Grandma's
+home screen with mock data (reusable `BigButton`, lists with `.map()`).

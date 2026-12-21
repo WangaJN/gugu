@@ -10,6 +10,7 @@
 .env
 .env.*
 !.env.example
+*.local
 
 # --- Private health data -------------------------------------
 # This repository may be public. Grandma's readings, photos of

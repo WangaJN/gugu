@@ -1,0 +1,65 @@
+/* Design tokens: named values we reuse everywhere, so sizes and colours
+   stay consistent. `rem` units scale with the phone's font-size setting,
+   which matters for Grandma (Android font scaling). */
+:root {
+  --text-size: 1.25rem;        /* 20px at default settings */
+  --heading-size: 2.25rem;
+  --touch-target: 4.5rem;      /* ~72px tall buttons */
+  --color-text: #1a1a1a;
+  --color-bg: #fffdf8;
+  --color-primary: #0b5394;
+  --color-primary-text: #ffffff;
+  --space: 1rem;
+
+  font-family: system-ui, sans-serif;
+  font-size: 100%;             /* respect the user's chosen text size */
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.home {
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: calc(var(--space) * 2) var(--space);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space) * 1.5);
+}
+
+.greeting {
+  font-size: var(--heading-size);
+  margin: 0;
+}
+
+.big-button {
+  min-height: var(--touch-target);
+  width: 100%;
+  font-size: calc(var(--text-size) * 1.2);
+  font-weight: 700;
+  color: var(--color-primary-text);
+  background: var(--color-primary);
+  border: 3px solid var(--color-primary);
+  border-radius: 1rem;
+  cursor: pointer;
+}
+
+/* A thick, obvious outline when the button is focused by keyboard or
+   accessibility tools. Never remove focus outlines. */
+.big-button:focus-visible {
+  outline: 4px solid #f1c232;
+  outline-offset: 4px;
+}
+
+.status {
+  font-size: var(--text-size);
+  margin: 0;
+}
