@@ -1,32 +1,41 @@
 import { useState } from 'react'
-import { Greeting } from './Greeting.tsx'
+import { useNow } from './hooks/useNow.ts'
+import { mockReadings, mockSchedule } from './mockData.ts'
+import { HomeScreen } from './screens/HomeScreen.tsx'
+import { ComingSoonScreen } from './screens/ComingSoonScreen.tsx'
 
-// App is the top-level component: every other component lives inside it.
+// Which screen is showing. A union type means TypeScript will warn us if
+// we ever try to go to a screen that doesn't exist.
+type Screen = 'home' | 'record' | 'history'
+
 export default function App() {
-  // STATE is data that can change while the app is open.
-  // useState(0) gives back two things:
-  //   practiceCount     — the current value (starts at 0)
-  //   setPracticeCount  — the function we call to change it
-  // Calling setPracticeCount makes React re-run App() and update the screen.
-  const [practiceCount, setPracticeCount] = useState(0)
+  // STATE lives here, at the top, because App decides which screen shows.
+  const [screen, setScreen] = useState<Screen>('home')
+  const now = useNow()
 
-  // An EVENT HANDLER: a function that runs when something happens (a tap).
-  function handlePracticeTap() {
-    setPracticeCount(practiceCount + 1)
+  const goHome = () => setScreen('home')
+
+  // CONDITIONAL RENDERING: return a different screen depending on state.
+  // (When the admin dashboard arrives we'll switch to React Router; for
+  // three screens, a simple state value is easier to understand.)
+  if (screen === 'record') {
+    return <ComingSoonScreen title="Record blood sugar" milestone="M3" onBack={goHome} />
   }
 
+  if (screen === 'history') {
+    return <ComingSoonScreen title="My readings" milestone="M4" onBack={goHome} />
+  }
+
+  // DATA FLOWS DOWN as props; EVENTS FLOW UP as callback functions.
+  // HomeScreen can't change `screen` itself — it calls onRecord, and App does.
   return (
-    <main className="home">
-      {/* Using a component and passing it a prop: name="Gogo" */}
-      <Greeting name="Gogo" />
-
-      <button type="button" className="big-button" onClick={handlePracticeTap}>
-        Practice tap
-      </button>
-
-      <p className="status" aria-live="polite">
-        You have tapped {practiceCount} {practiceCount === 1 ? 'time' : 'times'}.
-      </p>
-    </main>
+    <HomeScreen
+      name="Gogo"
+      now={now}
+      slots={mockSchedule}
+      readings={mockReadings}
+      onRecord={() => setScreen('record')}
+      onViewHistory={() => setScreen('history')}
+    />
   )
 }

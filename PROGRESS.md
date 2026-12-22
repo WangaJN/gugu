@@ -1,18 +1,18 @@
 # Project Progress
 
-_Last updated: 2026-12-21_
+_Last updated: 2026-12-21 (M2)_
 
 ## Current phase
 
-**Phase 2 — React foundations.** M0 done. Milestone **M1 (React scaffold)** built — awaiting your run-through and commit.
+**Phase 2 — React foundations.** **Phase 3 — Grandma's interface.** M2 (home screen, mock data) built — awaiting your run-through and commit.
 
 ## Milestones
 
 | # | Milestone | Status |
 |---|---|---|
 | M0 | Repo hygiene: one Git repo, `.gitignore`, README, this file | Done (commit 6cb86f0) |
-| M1 | Vite + React + TypeScript scaffold, "Hello Gogo" component | Built, not yet committed |
-| M2 | Grandma home screen (mock data) | |
+| M1 | Vite + React + TypeScript scaffold, "Hello Gogo" component | Done (commit 2b4a631) |
+| M2 | Grandma home screen (mock data) | Built, not yet committed |
 | M3 | Recording flow + on-screen keypad (mock storage) | |
 | M4 | History screen | |
 | M5 | i18n: Tshivenda default for Grandma, English toggle | |
@@ -57,9 +57,10 @@ _Last updated: 2026-12-21_
 - **POPIA:** Grandma's informed consent to be recorded; Supabase data likely stored outside South Africa — owner to accept knowingly.
 - **Free-tier checks** to repeat before deploy (Supabase pause after 7 days inactivity, limits).
 
-## Known bugs
+## Known bugs / limitations
 
-None yet.
+- All text is English until M5 (`<html lang="en">` until then).
+- Mock readings are fixed to "today" when the page loads.
 
 ## Dependencies added
 
@@ -82,8 +83,14 @@ From Vite's official `react-ts` template (create-vite 9.4.2):
 | `package.json` | Scripts (`dev`, `build`, `lint`) and dependency list |
 | `index.html` | The single page; React draws into `<div id="root">` |
 | `src/main.tsx` | Entry point: mounts `<App />` |
-| `src/App.tsx` | Top-level component (state + event demo) |
-| `src/Greeting.tsx` | First component with props |
+| `src/App.tsx` | Top level: which screen is showing (state), passes data down |
+| `src/types.ts` | Shapes of `Reading` and `ScheduleSlot` |
+| `src/lib/time.ts` | Africa/Johannesburg time helpers (one place for time zones) |
+| `src/lib/schedule.ts` | Which slots are done, next slot, labels (pure functions) |
+| `src/hooks/useNow.ts` | Custom hook: current time, refreshed every 30 s |
+| `src/mockData.ts` | Practice schedule + readings — delete when DB is connected |
+| `src/components/` | `BigButton`, `Greeting`, `TodayChecklist` |
+| `src/screens/` | `HomeScreen`, `ComingSoonScreen` (temporary) |
 | `src/index.css` | Design tokens (rem sizes, colours) and base styles |
 | `private/` (ignored) | Photo transcription and any real data — never committed |
 
@@ -93,6 +100,10 @@ From Vite's official `react-ts` template (create-vite 9.4.2):
 - `.gitignore`: keeping secrets and health data out of version control.
 - Node.js, npm, `package.json`, `node_modules`, Vite dev vs build.
 - Components, JSX, props, `useState`, event handlers, re-rendering.
+- Reusable components, `children`, optional props, composition.
+- Lists with `.map()` and why `key` matters; conditional rendering (`? :`, `&&`).
+- Derived data vs state; data flows down, events flow up (callback props).
+- `useEffect` with cleanup; custom hooks; time zones with `Intl`.
 
 ## Topics to practise
 
@@ -100,5 +111,5 @@ From Vite's official `react-ts` template (create-vite 9.4.2):
 
 ## Next recommended task
 
-Run `npm run dev`, do the M1 exercise, commit M1. Then **M2**: Grandma's
-home screen with mock data (reusable `BigButton`, lists with `.map()`).
+Run `npm run dev`, do the M2 exercise, commit M2. Then **M3**: the recording
+flow (before/after → keypad → confirm → saved) and first unit tests (Vitest).
