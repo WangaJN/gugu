@@ -1,10 +1,10 @@
 # Project Progress
 
-_Last updated: 2026-12-21 (M2)_
+_Last updated: 2026-12-22 (M3)_
 
 ## Current phase
 
-**Phase 2 — React foundations.** **Phase 3 — Grandma's interface.** M2 (home screen, mock data) built — awaiting your run-through and commit.
+**Phase 2 — React foundations.** **Phase 3 — Grandma's interface.** M2 done. M3 (recording flow + first tests) built — awaiting your run-through and commit.
 
 ## Milestones
 
@@ -12,8 +12,8 @@ _Last updated: 2026-12-21 (M2)_
 |---|---|---|
 | M0 | Repo hygiene: one Git repo, `.gitignore`, README, this file | Done (commit 6cb86f0) |
 | M1 | Vite + React + TypeScript scaffold, "Hello Gogo" component | Done (commit 2b4a631) |
-| M2 | Grandma home screen (mock data) | Built, not yet committed |
-| M3 | Recording flow + on-screen keypad (mock storage) | |
+| M2 | Grandma home screen (mock data) | Done (commit 4c8c8a7) |
+| M3 | Recording flow + on-screen keypad (mock storage) | Built, not yet committed |
 | M4 | History screen | |
 | M5 | i18n: Tshivenda default for Grandma, English toggle | |
 | M6 | Supabase schema + RLS + RLS tests | |
@@ -61,6 +61,10 @@ _Last updated: 2026-12-21 (M2)_
 
 - All text is English until M5 (`<html lang="en">` until then).
 - Mock readings are fixed to "today" when the page loads.
+- New readings are in memory only; a refresh forgets them (fixed in M8/M12).
+- Keypad screen may need scrolling to reach NEXT on small phones / large text — check on A06.
+- Icons (🍽️ before, ☕ after) to be checked with Gogo.
+- Open question: does her meter ever show "HI"/"LO" instead of a number?
 
 ## Dependencies added
 
@@ -72,6 +76,7 @@ From Vite's official `react-ts` template (create-vite 9.4.2):
 | vite, @vitejs/plugin-react | dev | Dev server + build tool |
 | typescript, @types/react, @types/react-dom, @types/node | dev | Type checking |
 | oxlint | dev | Linter (spots likely mistakes) |
+| vitest | dev | Unit tests (`npm test`) — added M3 |
 
 ## Important files
 
@@ -89,7 +94,12 @@ From Vite's official `react-ts` template (create-vite 9.4.2):
 | `src/lib/schedule.ts` | Which slots are done, next slot, labels (pure functions) |
 | `src/hooks/useNow.ts` | Custom hook: current time, refreshed every 30 s |
 | `src/mockData.ts` | Practice schedule + readings — delete when DB is connected |
-| `src/components/` | `BigButton`, `Greeting`, `TodayChecklist` |
+| `src/components/` | `BigButton`, `Greeting`, `TodayChecklist`, `Keypad`, `ScreenHeading` |
+| `src/screens/record/` | 4-step recording flow; `RecordScreen` is the state machine |
+| `src/lib/readingInput.ts` | Keypad rules, validation, typo guard, formatting |
+| `src/lib/id.ts` | Random reading ids (works on non-HTTPS test pages too) |
+| `src/hooks/useSettled.ts` | Ignores double-tap "spill-over" onto the next screen |
+| `src/**/*.test.ts` | Unit tests |
 | `src/screens/` | `HomeScreen`, `ComingSoonScreen` (temporary) |
 | `src/index.css` | Design tokens (rem sizes, colours) and base styles |
 | `private/` (ignored) | Photo transcription and any real data — never committed |
@@ -104,6 +114,10 @@ From Vite's official `react-ts` template (create-vite 9.4.2):
 - Lists with `.map()` and why `key` matters; conditional rendering (`? :`, `&&`).
 - Derived data vs state; data flows down, events flow up (callback props).
 - `useEffect` with cleanup; custom hooks; time zones with `Intl`.
+- State machines for multi-step forms; controlled inputs; lifting state up.
+- Immutable updates (`[...list, item]`, `.map`), updater functions.
+- Discriminated unions (`{ ok: true } | { ok: false }`); `useRef` + focus management.
+- Unit testing with Vitest (`describe`, `it`, `expect`, stubbing globals).
 
 ## Topics to practise
 
@@ -111,5 +125,5 @@ From Vite's official `react-ts` template (create-vite 9.4.2):
 
 ## Next recommended task
 
-Run `npm run dev`, do the M2 exercise, commit M2. Then **M3**: the recording
-flow (before/after → keypad → confirm → saved) and first unit tests (Vitest).
+Try the flow on the Samsung A06 (`npm run dev -- --host`), commit M3. Then
+**M4**: reading history grouped by day (Today / Yesterday / date).

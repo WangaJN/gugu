@@ -26,6 +26,7 @@ export function findCompletedSlotIds(
   const completed = new Set<string>()
 
   for (const reading of readings) {
+    if (reading.status === 'voided') continue // a removed mistake doesn't count
     const local = getLocalParts(new Date(reading.measuredAt))
     if (local.dateKey !== todayKey) continue // not today: skip it
 

@@ -23,6 +23,6 @@ export const mockSchedule: ScheduleSlot[] = [
 
 // Two pretend readings "this morning".
 export const mockReadings: Reading[] = [
-  { id: 'r1', valueMmolL: 7.6, unit: 'mmol/L', measurementType: 'before', measuredAt: todayAt('07:05') },
-  { id: 'r2', valueMmolL: 9.3, unit: 'mmol/L', measurementType: 'after', measuredAt: todayAt('08:10') },
+  { id: 'r1', valueMmolL: 7.6, unit: 'mmol/L', measurementType: 'before', measuredAt: todayAt('07:05'), status: 'active' },
+  { id: 'r2', valueMmolL: 9.3, unit: 'mmol/L', measurementType: 'after', measuredAt: todayAt('08:10'), status: 'active' },
 ]

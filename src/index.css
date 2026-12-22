@@ -153,3 +153,129 @@ body {
   color: var(--color-done);
   font-weight: 700;
 }
+
+/* ---------- Shared screen text ---------- */
+.screen-heading {
+  font-size: calc(var(--heading-size) * 0.85);
+  line-height: 1.2;
+  margin: 0;
+}
+
+/* The heading receives focus only so screen readers announce it;
+   it isn't something to tap, so no focus ring is needed. */
+.screen-heading:focus {
+  outline: none;
+}
+
+.step-context {
+  font-size: calc(var(--text-size) * 1.1);
+  font-weight: 700;
+  margin: 0;
+}
+
+/* Neutral information (blue edge + text), never alarming. */
+.notice {
+  font-size: var(--text-size);
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-left: 6px solid var(--color-primary);
+  background: #eaf1f8;
+  border-radius: 0.5rem;
+}
+
+/* Something she needs to fix before continuing. */
+.problem {
+  font-size: var(--text-size);
+  font-weight: 700;
+  color: #8a1c1c;
+  margin: 0;
+}
+
+.spacer {
+  height: var(--space);
+}
+
+/* ---------- Before / After buttons: different icon, words AND style ---------- */
+.big-button--before,
+.big-button--after {
+  min-height: calc(var(--touch-target) * 1.8);
+  font-size: calc(var(--text-size) * 1.4);
+}
+
+.big-button--before {
+  color: var(--color-primary-text);
+  background: var(--color-primary);
+}
+
+.big-button--after {
+  color: var(--color-done);
+  background: var(--color-surface);
+  border: 6px double var(--color-done);
+}
+
+/* ---------- Reading display + keypad ---------- */
+.reading-display {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  background: var(--color-surface);
+  border: 3px solid var(--color-text);
+  border-radius: var(--radius);
+}
+
+.reading-display__value {
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.reading-display__unit {
+  font-size: calc(var(--text-size) * 1.2);
+  font-weight: 700;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+}
+
+.keypad__key {
+  min-height: var(--touch-target);
+  font: inherit;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.keypad__key--delete {
+  background: #f1eee6;
+}
+
+.keypad__key:active {
+  background: #e3ddd0;
+}
+
+.keypad__key:focus-visible {
+  outline: 4px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* ---------- Confirm / saved ---------- */
+.confirm-text {
+  font-size: calc(var(--text-size) * 1.2);
+  margin: 0;
+}
+
+.confirm-text__value {
+  display: block;
+  font-size: 3rem;
+  line-height: 1.2;
+}
