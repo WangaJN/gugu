@@ -279,3 +279,82 @@ body {
   font-size: 3rem;
   line-height: 1.2;
 }
+
+/* ---------- Language switch: two big side-by-side buttons ---------- */
+.language-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space);
+}
+.language-switch__option {
+  font: inherit;
+  font-size: var(--text-size);
+  min-height: 3.5rem;
+  border-radius: var(--radius);
+  border: 2px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+}
+.language-switch__option.is-selected {
+  border-color: var(--color-primary);
+  border-width: 3px;
+  font-weight: 700;
+}
+
+/* ---------- Sync status line on the home screen ---------- */
+.sync-status {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.sync-status__last {
+  margin: 0;
+  color: var(--color-done);
+  font-size: var(--text-size);
+}
+
+.reminders-prompt {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space);
+}
+
+/* ---------- History list: one reading per row ---------- */
+.history-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.history-list__item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  align-items: baseline;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--text-size);
+}
+.history-list__item:last-child {
+  border-bottom: none;
+}
+.history-list__time {
+  font-variant-numeric: tabular-nums;
+  min-width: 3.5rem;
+}
+.history-list__value {
+  font-weight: 700;
+}
+.history-list__type {
+  color: var(--color-muted);
+}
+.history-list__pending {
+  flex-basis: 100%;
+  color: var(--color-muted);
+  font-size: 1rem;
+}
+
+.admin-loading {
+  padding: 2rem;
+  text-align: center;
+}

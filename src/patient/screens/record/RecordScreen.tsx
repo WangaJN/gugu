@@ -1,12 +1,15 @@
 import { useState } from 'react'
-import type { MeasurementType, NewReading } from '../../types.ts'
-import { createId } from '../../lib/id.ts'
+import { useTranslation } from 'react-i18next'
+import type { MeasurementType, NewReading } from '../../../types.ts'
+import type { TypoGuard } from '../../../lib/readingInput.ts'
+import { createId } from '../../../lib/id.ts'
 import { ChooseTypeStep } from './ChooseTypeStep.tsx'
 import { EnterValueStep } from './EnterValueStep.tsx'
 import { ConfirmStep } from './ConfirmStep.tsx'
 import { SavedStep } from './SavedStep.tsx'
 
 type RecordScreenProps = {
+  typoGuard: TypoGuard
   onSave: (reading: NewReading) => void
   onVoid: (readingId: string) => void
   onFinish: () => void // go back to the home screen
@@ -23,12 +26,14 @@ type Step = 'type' | 'value' | 'confirm' | 'saved'
 //
 // RecordScreen owns the data the steps share (type, typed text, value), so
 // GO BACK keeps what she typed. Each step only displays and reports taps.
-export function RecordScreen({ onSave, onVoid, onFinish }: RecordScreenProps) {
+export function RecordScreen({ typoGuard, onSave, onVoid, onFinish }: RecordScreenProps) {
+  const { t } = useTranslation()
   const [step, setStep] = useState<Step>('type')
   const [measurementType, setMeasurementType] = useState<MeasurementType | null>(null)
   const [input, setInput] = useState('')
   const [value, setValue] = useState<number | null>(null)
   const [savedId, setSavedId] = useState<string | null>(null)
+  const [savedOffline, setSavedOffline] = useState(false)
   const [notice, setNotice] = useState<string | null>(null)
 
   function handleChooseType(type: MeasurementType) {
@@ -48,6 +53,7 @@ export function RecordScreen({ onSave, onVoid, onFinish }: RecordScreenProps) {
     const id = createId()
     onSave({ id, measurementType, valueMmolL: value, measuredAt: new Date().toISOString() })
     setSavedId(id)
+    setSavedOffline(!navigator.onLine)
     setNotice(null)
     setStep('saved')
   }
@@ -57,13 +63,12 @@ export function RecordScreen({ onSave, onVoid, onFinish }: RecordScreenProps) {
     setSavedId(null)
     setInput('')
     setValue(null)
-    setNotice('The wrong reading was removed. Please type it again.')
+    setNotice(t('record.mistakeNotice'))
     setStep('value')
   }
 
-  // Step 1 — also the fallback if we somehow have no type yet.
-  // (Checking `measurementType === null` here lets TypeScript know it's
-  // set in every step below.)
+  // Checking `measurementType === null` here lets TypeScript know it's set
+  // in every step below.
   if (step === 'type' || measurementType === null) {
     return <ChooseTypeStep onChoose={handleChooseType} onCancel={onFinish} />
   }
@@ -86,6 +91,7 @@ export function RecordScreen({ onSave, onVoid, onFinish }: RecordScreenProps) {
       <ConfirmStep
         measurementType={measurementType}
         value={value}
+        typoGuard={typoGuard}
         onSave={handleSave}
         onBack={() => setStep('value')}
       />
@@ -96,6 +102,7 @@ export function RecordScreen({ onSave, onVoid, onFinish }: RecordScreenProps) {
     <SavedStep
       measurementType={measurementType}
       value={value}
+      offline={savedOffline}
       onHome={onFinish}
       onMistake={handleMistake}
     />

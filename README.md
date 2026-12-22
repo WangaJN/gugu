@@ -13,8 +13,9 @@ with a separate caregiver dashboard.
 
 ## Status
 
-Planning complete. See [PROGRESS.md](PROGRESS.md) for the current phase,
-decisions and next steps.
+All features built and tested locally. See [PROGRESS.md](PROGRESS.md) for
+what's done, commands and decisions, and [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
+to put it online.
 
 ## Privacy rule
 
@@ -22,7 +23,7 @@ This repository may be public. **Never commit health data, photos of
 records, exports or secrets.** Keep them in the `private/` folder, which
 Git ignores (see `.gitignore`).
 
-## Planned stack
+## Stack
 
 React + TypeScript (Vite) · Supabase (Postgres, Auth, RLS, Edge Functions,
 Cron) · Cloudflare Pages · Web Push · react-i18next

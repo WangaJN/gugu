@@ -1,6 +1,7 @@
-import type { MeasurementType } from '../../types.ts'
-import { BigButton } from '../../components/BigButton.tsx'
-import { ScreenHeading } from '../../components/ScreenHeading.tsx'
+import { useTranslation } from 'react-i18next'
+import type { MeasurementType } from '../../../types.ts'
+import { BigButton } from '../../../components/BigButton.tsx'
+import { ScreenHeading } from '../../../components/ScreenHeading.tsx'
 
 type ChooseTypeStepProps = {
   onChoose: (type: MeasurementType) => void
@@ -9,20 +10,21 @@ type ChooseTypeStepProps = {
 
 // Step 1: BEFORE MEAL or AFTER MEAL.
 export function ChooseTypeStep({ onChoose, onCancel }: ChooseTypeStepProps) {
+  const { t } = useTranslation()
   return (
     <main className="screen">
-      <ScreenHeading>Is this before or after a meal?</ScreenHeading>
+      <ScreenHeading>{t('record.chooseTitle')}</ScreenHeading>
 
       <BigButton variant="before" icon="🍽️" onClick={() => onChoose('before')}>
-        Before meal
+        {t('measurement.before')}
       </BigButton>
 
       <BigButton variant="after" icon="☕" onClick={() => onChoose('after')}>
-        After meal
+        {t('measurement.after')}
       </BigButton>
 
       <BigButton variant="secondary" icon="←" onClick={onCancel}>
-        Go back
+        {t('common.goBack')}
       </BigButton>
     </main>
   )

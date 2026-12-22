@@ -1,0 +1,14 @@
+# Security headers, applied by Cloudflare Pages to every response.
+/*
+  # Only load code from our own site; only talk to Supabase.
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self'; manifest-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'
+  # Never let another site show us inside a frame (click-jacking).
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+# The service worker must always be fetched fresh, so updates arrive.
+/sw.js
+  Cache-Control: no-cache

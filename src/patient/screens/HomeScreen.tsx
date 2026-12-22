@@ -1,55 +1,95 @@
-import type { Reading, ScheduleSlot } from '../types.ts'
-import { formatLongDate, getLocalParts } from '../lib/time.ts'
-import { findCompletedSlotIds, findNextSlot, slotLabel, sortSlots } from '../lib/schedule.ts'
-import { BigButton } from '../components/BigButton.tsx'
+import { useTranslation } from 'react-i18next'
+import type { Language, Patient, Reading, ScheduleSlot } from '../../types.ts'
+import { getLocalParts } from '../../lib/time.ts'
+import { findCompletedSlotIds, findNextSlot, slotKey, sortSlots } from '../../lib/schedule.ts'
+import { BigButton } from '../../components/BigButton.tsx'
 import { Greeting } from '../components/Greeting.tsx'
 import { TodayChecklist } from '../components/TodayChecklist.tsx'
+import { LanguageSwitch } from '../components/LanguageSwitch.tsx'
+import { SyncStatus } from '../components/SyncStatus.tsx'
+import { RemindersPrompt } from '../components/RemindersPrompt.tsx'
+import { formatLongDate } from '../format.ts'
 
 type HomeScreenProps = {
-  name: string
+  patient: Patient
   now: Date
   slots: ScheduleSlot[]
   readings: Reading[]
+  pendingCount: number
+  failedCount: number
+  lastSyncAt: string | null
   onRecord: () => void
   onViewHistory: () => void
+  onLanguageChange: (language: Language) => void
 }
 
-// COMPOSITION: the home screen is built from smaller components.
-// It doesn't store any data itself — everything arrives as props from App.
-export function HomeScreen({ name, now, slots, readings, onRecord, onViewHistory }: HomeScreenProps) {
-  // DERIVED DATA: calculated fresh on every render from the props.
-  // We don't put these in state, because they can always be worked out.
-  const local = getLocalParts(now)
-  const completedIds = findCompletedSlotIds(slots, readings, local.dateKey)
-  const nextSlot = findNextSlot(slots, completedIds, local.minutesSinceMidnight)
+// COMPOSITION: the home screen is built from smaller components and keeps
+// no data of its own — everything arrives as props.
+export function HomeScreen({
+  patient,
+  now,
+  slots,
+  readings,
+  pendingCount,
+  failedCount,
+  lastSyncAt,
+  onRecord,
+  onViewHistory,
+  onLanguageChange,
+}: HomeScreenProps) {
+  const { t } = useTranslation()
+
+  // DERIVED DATA: worked out fresh on every render from the props.
+  const local = getLocalParts(now, patient.timeZone)
+  const enabledSlots = sortSlots(slots.filter((slot) => slot.enabled))
+  const completedIds = findCompletedSlotIds(
+    enabledSlots,
+    readings,
+    local.dateKey,
+    patient.matchWindowMinutes,
+    patient.timeZone,
+  )
+  const nextSlot = findNextSlot(enabledSlots, completedIds, local.minutesSinceMidnight, patient.matchWindowMinutes)
 
   return (
     <main className="screen">
+      <LanguageSwitch onChange={onLanguageChange} />
+
       <header>
-        <Greeting name={name} hour={local.hour} />
-        <p className="today-date">{formatLongDate(now)}</p>
+        <Greeting name={patient.firstName} hour={local.hour} />
+        <p className="today-date">{formatLongDate(t, local)}</p>
       </header>
 
       <BigButton icon="✚" onClick={onRecord}>
-        Record blood sugar
+        {t('home.record')}
       </BigButton>
 
       {/* CONDITIONAL RENDERING with the ternary operator: condition ? A : B */}
       <p className="next-reading">
         {nextSlot ? (
           <>
-            Next reading: <strong>{slotLabel(nextSlot)}, {nextSlot.localTime}</strong>
+            {t('home.next')}{' '}
+            <strong>{t('home.nextValue', { slot: t(slotKey(nextSlot)), time: nextSlot.localTime })}</strong>
           </>
         ) : (
-          'No more readings planned for today.'
+          t('home.noMore')
         )}
       </p>
 
-      <TodayChecklist slots={sortSlots(slots)} completedIds={completedIds} />
+      <TodayChecklist slots={enabledSlots} completedIds={completedIds} />
 
       <BigButton variant="secondary" icon="📖" onClick={onViewHistory}>
-        My readings
+        {t('home.history')}
       </BigButton>
+
+      <RemindersPrompt />
+
+      <SyncStatus
+        pendingCount={pendingCount}
+        failedCount={failedCount}
+        lastSyncAt={lastSyncAt}
+        timeZone={patient.timeZone}
+      />
     </main>
   )
 }

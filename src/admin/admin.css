@@ -1,0 +1,418 @@
+/* Caregiver dashboard styles. Denser than Grandma's app (a laptop screen,
+   a confident user) but still readable: 16px+ text, clear focus rings,
+   and nothing that relies on colour alone. Reuses the tokens in index.css. */
+
+.admin {
+  --admin-text: 1rem;
+  --admin-gap: 1rem;
+  --admin-warning-bg: #fff4d6;
+  --admin-warning-border: #b7791f;
+  --admin-danger: #a4262c;
+  --series-before: #257de0;
+  --series-after: #f47230;
+  font-size: var(--admin-text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+}
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  z-index: 10;
+  background: var(--color-surface);
+  padding: 0.5rem 1rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- header & navigation ---------- */
+.admin-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--admin-gap);
+  padding: 0.75rem 1.5rem;
+  background: var(--color-primary);
+  color: var(--color-primary-text);
+}
+.admin-brand {
+  font-weight: 700;
+  font-size: 1.2rem;
+  margin: 0;
+}
+.admin-nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  flex: 1;
+}
+.admin-nav a {
+  color: inherit;
+  text-decoration: none;
+  padding: 0.4rem 0.75rem;
+  border-radius: 0.5rem;
+}
+.admin-nav a:hover {
+  background: rgb(255 255 255 / 0.15);
+}
+.admin-nav a[aria-current='page'] {
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-weight: 600;
+}
+.admin-user {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.admin-header .btn--ghost {
+  color: var(--color-primary-text);
+  border-color: rgb(255 255 255 / 0.6);
+}
+
+.admin-banner {
+  margin: 0;
+  padding: 0.5rem 1.5rem;
+  background: var(--admin-warning-bg);
+  border-bottom: 2px solid var(--admin-warning-border);
+}
+
+.admin-main {
+  width: 100%;
+  max-width: 78rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+  flex: 1;
+}
+
+.admin-loading {
+  padding: 2rem;
+  text-align: center;
+  color: var(--color-muted);
+}
+
+.admin-notice {
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background: #e8f1fb;
+  border-left: 4px solid var(--color-primary);
+}
+.admin-notice.is-warning {
+  background: var(--admin-warning-bg);
+  border-left-color: var(--admin-warning-border);
+}
+
+/* ---------- login / register ---------- */
+.admin-auth {
+  max-width: 26rem;
+  margin: 4rem auto;
+  padding: 2rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+/* ---------- page structure ---------- */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.page h1 {
+  margin: 0;
+  font-size: 1.75rem;
+}
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--admin-gap);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: var(--admin-gap);
+}
+
+.panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem;
+  min-width: 0;
+}
+.panel h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.15rem;
+}
+.panel--wide {
+  grid-column: 1 / -1;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.muted {
+  color: var(--color-muted);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 1rem;
+  margin: 0;
+}
+.facts dt {
+  color: var(--color-muted);
+}
+.facts dd {
+  margin: 0;
+}
+
+.big-number {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+  margin: 0;
+}
+.unit {
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--color-muted);
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  font-size: 0.85rem;
+}
+
+/* ---------- tables ---------- */
+.table-scroll {
+  overflow-x: auto;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.table th,
+.table td {
+  text-align: left;
+  padding: 0.5rem 0.6rem;
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: top;
+}
+.table th {
+  font-weight: 600;
+}
+.table thead th {
+  background: #f6f3ec;
+}
+.table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.table tr.is-voided td {
+  color: var(--color-muted);
+  text-decoration: line-through;
+}
+.table tr.needs-review td {
+  background: var(--admin-warning-bg);
+}
+.table a {
+  color: var(--color-primary);
+}
+
+/* ---------- forms & buttons ---------- */
+.filters,
+.form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: flex-end;
+}
+.form {
+  flex-direction: column;
+  align-items: stretch;
+}
+.form--inline {
+  flex-direction: row;
+  align-items: flex-end;
+}
+.form--full,
+.form fieldset {
+  flex-basis: 100%;
+}
+.filters label,
+.form label,
+.page > label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-weight: 600;
+}
+fieldset {
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: flex-end;
+}
+legend {
+  font-weight: 600;
+  padding: 0 0.25rem;
+}
+fieldset > p {
+  flex-basis: 100%;
+  margin: 0;
+}
+.admin input,
+.admin select,
+.admin textarea {
+  font: inherit;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid #8a8577;
+  border-radius: 0.4rem;
+  background: var(--color-surface);
+  min-height: 2.5rem;
+}
+.admin textarea {
+  width: 100%;
+}
+.checkbox {
+  flex-direction: row !important;
+  align-items: center;
+  font-weight: 400 !important;
+}
+.checkbox input {
+  min-height: auto;
+  width: 1.1rem;
+  height: 1.1rem;
+}
+.form-error {
+  color: var(--admin-danger);
+  font-weight: 600;
+}
+
+.btn {
+  font: inherit;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  min-height: 2.5rem;
+  border-radius: 0.5rem;
+  border: 2px solid var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-primary-text);
+  cursor: pointer;
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.btn--ghost {
+  background: transparent;
+  color: var(--color-primary);
+}
+.btn--small {
+  padding: 0.25rem 0.6rem;
+  min-height: 2rem;
+  font-size: 0.9rem;
+}
+.btn.is-selected {
+  background: var(--color-primary);
+  color: var(--color-primary-text);
+}
+
+.admin :focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* ---------- flags, activity, audit ---------- */
+.flags,
+.activity,
+.audit {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.flag {
+  padding: 0.6rem 0.8rem;
+  border-left: 4px solid var(--admin-warning-border);
+  background: var(--admin-warning-bg);
+  border-radius: 0.4rem;
+}
+.flag.is-resolved {
+  border-left-color: var(--color-border);
+  background: transparent;
+  color: var(--color-muted);
+}
+.activity li,
+.audit li {
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 0.4rem;
+}
+
+/* ---------- charts ---------- */
+.chart {
+  width: 100%;
+  height: 20rem;
+}
+.chart-tooltip {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.4rem;
+  padding: 0.5rem 0.75rem;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.12);
+}
+.chart-tooltip p {
+  margin: 0;
+}
+.swatch {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  margin-right: 0.35rem;
+  vertical-align: middle;
+}
+
+/* ---------- phone setup QR ---------- */
+.qr {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+.qr img {
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  image-rendering: pixelated;
+}

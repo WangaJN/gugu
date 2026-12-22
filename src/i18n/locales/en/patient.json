@@ -1,0 +1,122 @@
+{
+  "common": {
+    "loading": "Loading…",
+    "goBack": "Go back"
+  },
+  "greeting": {
+    "morning": "Good morning, {{name}}",
+    "afternoon": "Good afternoon, {{name}}",
+    "evening": "Good evening, {{name}}"
+  },
+  "dates": {
+    "longDate": "{{weekday}}, {{day}} {{month}}",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "weekdays": {
+      "0": "Sunday",
+      "1": "Monday",
+      "2": "Tuesday",
+      "3": "Wednesday",
+      "4": "Thursday",
+      "5": "Friday",
+      "6": "Saturday"
+    },
+    "months": {
+      "1": "January",
+      "2": "February",
+      "3": "March",
+      "4": "April",
+      "5": "May",
+      "6": "June",
+      "7": "July",
+      "8": "August",
+      "9": "September",
+      "10": "October",
+      "11": "November",
+      "12": "December"
+    }
+  },
+  "home": {
+    "record": "Record blood sugar",
+    "history": "My readings",
+    "next": "Next reading:",
+    "nextValue": "{{slot}}, {{time}}",
+    "noMore": "No more readings planned for today.",
+    "todayTitle": "Today",
+    "done": "Done",
+    "notYet": "Not yet"
+  },
+  "slots": {
+    "before": {
+      "breakfast": "Before breakfast",
+      "lunch": "Before lunch",
+      "dinner": "Before dinner"
+    },
+    "after": {
+      "breakfast": "After breakfast",
+      "lunch": "After lunch",
+      "dinner": "After dinner"
+    }
+  },
+  "measurement": {
+    "before": "Before meal",
+    "after": "After meal"
+  },
+  "record": {
+    "chooseTitle": "Is this before or after a meal?",
+    "typeTitle": "Type your reading",
+    "next": "Next",
+    "keypadLabel": "Number keypad",
+    "decimalPoint": "Decimal point",
+    "deleteKey": "Delete last number",
+    "problemEmpty": "Please type your reading first.",
+    "problemInvalid": "Please check the number and try again.",
+    "problemZero": "The reading cannot be 0. Please check your meter.",
+    "checkTitle": "Please check",
+    "yourReadingIs": "Your reading is",
+    "unusual": "This number is not common. Please check it on your meter.",
+    "save": "Save reading",
+    "savedTitle": "Your reading has been saved",
+    "savedOffline": "It is saved on your phone. It will be sent when there is internet.",
+    "home": "Home",
+    "mistake": "I made a mistake",
+    "mistakeNotice": "The wrong reading was removed. Please type it again."
+  },
+  "history": {
+    "title": "My readings",
+    "empty": "There are no readings yet.",
+    "notSent": "Not sent yet"
+  },
+  "sync": {
+    "pending_one": "1 reading is saved on your phone. It will be sent when there is internet.",
+    "pending_other": "{{count}} readings are saved on your phone. They will be sent when there is internet.",
+    "lastSent": "Last sent at {{time}}",
+    "failed": "A reading could not be sent. Please ask your family to look at this phone."
+  },
+  "reminders": {
+    "turnOn": "Turn on reminders",
+    "explain": "Your phone will remind you when it is time for a reading.",
+    "denied": "Reminders are switched off on this phone. Please ask your family to help turn them on.",
+    "on": "Reminders are on."
+  },
+  "language": {
+    "label": "Language"
+  },
+  "setup": {
+    "working": "Setting up this phone…",
+    "doneTitle": "This phone is ready",
+    "install": "Add to home screen",
+    "installHelp": "After this, open the app from its icon on your home screen.",
+    "start": "Start",
+    "failed": "This set-up code is not valid any more. Please ask your family for a new one."
+  },
+  "notSetUp": {
+    "title": "This phone is not set up yet",
+    "body": "Please ask your family to scan the set-up code with this phone."
+  },
+  "needsInternet": {
+    "title": "Please connect to the internet",
+    "body": "The app needs the internet once to get started.",
+    "retry": "Try again"
+  }
+}

@@ -58,10 +58,11 @@ export function checkReadingInput(input: string): ReadingCheck {
 // "HI" outside it), so a number outside this is more likely a typing slip.
 // It only asks Grandma to double-check on the confirm screen; it never
 // blocks saving and never says the reading is good or bad.
-// Becomes a caregiver setting later.
-export const DEFAULT_TYPO_GUARD = { min: 1.1, max: 33.3 }
+// Caregivers can adjust it (patients.typo_guard_min / typo_guard_max).
+export type TypoGuard = { min: number; max: number }
+export const DEFAULT_TYPO_GUARD: TypoGuard = { min: 1.1, max: 33.3 }
 
-export function isUnusualReading(value: number, guard = DEFAULT_TYPO_GUARD): boolean {
+export function isUnusualReading(value: number, guard: TypoGuard = DEFAULT_TYPO_GUARD): boolean {
   return value < guard.min || value > guard.max
 }
 

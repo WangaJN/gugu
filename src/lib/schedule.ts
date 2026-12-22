@@ -1,51 +1,70 @@
 // Schedule logic: which planned readings are done, and what comes next.
-// These are plain functions with no React in them. That keeps them easy to
-// understand and easy to test (we'll add tests in M3).
+// Plain functions with no React in them: easy to understand and to test.
+// (The server has a copy of the matching rule in
+// supabase/functions/_shared/schedule.ts — keep the two in step.)
 
-import type { Reading, ScheduleSlot } from '../types.ts'
-import { getLocalParts, timeToMinutes } from './time.ts'
+import type { Meal, Reading, ScheduleSlot } from '../types.ts'
+import { DEFAULT_TIME_ZONE, getLocalParts, timeToMinutes } from './time.ts'
 
-// A reading counts towards a slot if it was taken within this many minutes
-// of the slot's time. The 2013 paper log shows meal times drifting by up to
-// two hours, so we are generous. This becomes a caregiver setting later.
-export const MATCH_WINDOW_MINUTES = 90
+// The 2013 paper log shows meal times drifting by up to two hours, so the
+// default is generous. Caregivers can change it (patients.match_window_minutes).
+export const DEFAULT_MATCH_WINDOW_MINUTES = 90
 
 // Return slots in time order (earliest first) without changing the original.
 export function sortSlots(slots: ScheduleSlot[]): ScheduleSlot[] {
   return [...slots].sort((a, b) => timeToMinutes(a.localTime) - timeToMinutes(b.localTime))
 }
 
-// Work out which of today's slots already have a reading.
-// Each reading is matched to the CLOSEST slot of the same type (before/after)
-// within the window, so one reading can never tick off two slots.
+// Find the slot a reading belongs to: the CLOSEST enabled slot of the same
+// type (before/after) within the window, judged by clock time of day.
+export function closestSlot(
+  reading: Pick<Reading, 'measurementType' | 'measuredAt'>,
+  slots: ScheduleSlot[],
+  windowMinutes = DEFAULT_MATCH_WINDOW_MINUTES,
+  timeZone = DEFAULT_TIME_ZONE,
+): ScheduleSlot | undefined {
+  const minutes = getLocalParts(new Date(reading.measuredAt), timeZone).minutesSinceMidnight
+  let best: ScheduleSlot | undefined
+  let bestDistance = Infinity
+  for (const slot of slots) {
+    if (!slot.enabled || slot.measurementType !== reading.measurementType) continue
+    const distance = Math.abs(timeToMinutes(slot.localTime) - minutes)
+    if (distance <= windowMinutes && distance < bestDistance) {
+      best = slot
+      bestDistance = distance
+    }
+  }
+  return best
+}
+
+// For one day: which slot got which reading? (slotId -> reading)
+// Voided readings never count, and one reading never ticks off two slots.
+export function matchReadingsToSlots(
+  slots: ScheduleSlot[],
+  readings: Reading[],
+  dateKey: string,
+  windowMinutes = DEFAULT_MATCH_WINDOW_MINUTES,
+  timeZone = DEFAULT_TIME_ZONE,
+): Map<string, Reading> {
+  const matched = new Map<string, Reading>()
+  for (const reading of readings) {
+    if (reading.status === 'voided') continue
+    if (getLocalParts(new Date(reading.measuredAt), timeZone).dateKey !== dateKey) continue
+    const slot = closestSlot(reading, slots, windowMinutes, timeZone)
+    if (slot && !matched.has(slot.id)) matched.set(slot.id, reading)
+  }
+  return matched
+}
+
+// The ids of today's slots that already have a reading.
 export function findCompletedSlotIds(
   slots: ScheduleSlot[],
   readings: Reading[],
-  todayKey: string,
+  dateKey: string,
+  windowMinutes = DEFAULT_MATCH_WINDOW_MINUTES,
+  timeZone = DEFAULT_TIME_ZONE,
 ): Set<string> {
-  const completed = new Set<string>()
-
-  for (const reading of readings) {
-    if (reading.status === 'voided') continue // a removed mistake doesn't count
-    const local = getLocalParts(new Date(reading.measuredAt))
-    if (local.dateKey !== todayKey) continue // not today: skip it
-
-    let bestSlot: ScheduleSlot | undefined
-    let bestDistance = Infinity
-
-    for (const slot of slots) {
-      if (slot.measurementType !== reading.measurementType) continue
-      const distance = Math.abs(timeToMinutes(slot.localTime) - local.minutesSinceMidnight)
-      if (distance <= MATCH_WINDOW_MINUTES && distance < bestDistance) {
-        bestSlot = slot
-        bestDistance = distance
-      }
-    }
-
-    if (bestSlot) completed.add(bestSlot.id)
-  }
-
-  return completed
+  return new Set(matchReadingsToSlots(slots, readings, dateKey, windowMinutes, timeZone).keys())
 }
 
 // The next slot Grandma should do: the earliest one that isn't done and
@@ -54,16 +73,30 @@ export function findNextSlot(
   slots: ScheduleSlot[],
   completedIds: Set<string>,
   nowMinutes: number,
+  windowMinutes = DEFAULT_MATCH_WINDOW_MINUTES,
 ): ScheduleSlot | undefined {
   return sortSlots(slots).find(
     (slot) =>
+      slot.enabled &&
       !completedIds.has(slot.id) &&
-      timeToMinutes(slot.localTime) + MATCH_WINDOW_MINUTES >= nowMinutes,
+      timeToMinutes(slot.localTime) + windowMinutes >= nowMinutes,
   )
 }
 
-// "Before breakfast", "After dinner", ... (English for now; translated in M5)
-export function slotLabel(slot: ScheduleSlot): string {
-  const when = slot.measurementType === 'before' ? 'Before' : 'After'
-  return `${when} ${slot.meal}`
+// Which meal was this reading probably for? The recorded meal wins; if
+// none was recorded, we INFER it from the schedule (and say so in the UI).
+export function mealForReading(
+  reading: Reading,
+  slots: ScheduleSlot[],
+  windowMinutes = DEFAULT_MATCH_WINDOW_MINUTES,
+  timeZone = DEFAULT_TIME_ZONE,
+): { meal: Meal | 'other' | null; inferred: boolean } {
+  if (reading.mealType) return { meal: reading.mealType, inferred: false }
+  const slot = closestSlot(reading, slots, windowMinutes, timeZone)
+  return { meal: slot?.meal ?? null, inferred: slot !== undefined }
+}
+
+// Translation key for a slot, e.g. "slots.after.lunch".
+export function slotKey(slot: Pick<ScheduleSlot, 'measurementType' | 'meal'>): string {
+  return `slots.${slot.measurementType}.${slot.meal}`
 }
